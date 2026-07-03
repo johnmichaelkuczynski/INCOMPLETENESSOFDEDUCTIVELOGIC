@@ -1,7 +1,7 @@
 import OpenAI from "openai";
 import Anthropic from '@anthropic-ai/sdk';
 import type { AIModel, ChatMessage } from "@shared/schema";
-import { getFullDocumentContent } from "./document-processor";
+import { getRelevantContent } from "./document-processor";
 
 /*
 <important_code_snippet_instructions>
@@ -23,21 +23,19 @@ const anthropic = new Anthropic({
   apiKey: process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_API_KEY_ENV_VAR || "",
 });
 
-function getPaperContext(): string {
-  return `You are an AI assistant helping users understand the academic paper "The Incompleteness of Deductive Logic: A Generalization of Gödel's Theorem".
+function getPaperContext(query: string): string {
+  const relevant = getRelevantContent(query);
+  return `You are an AI assistant helping users understand the book "The Incompleteness of Deductive Logic: And Its Consequences for Epistemic Engineering" by John-Michael Kuczynski.
 
-KEY PAPER CONCEPTS:
-- Main theorem (§3.3): Class K of recursive definitions is not recursively definable
-- Definition 2.3: Logic L = recursively enumerable set of sentences from axioms S + inference operator Φ
-- Key result: |P(K)| > |K| (Cantor's theorem) proves incompleteness at logic level
-- Generalizes Gödel's incompleteness from PA to all deductive systems
-- §4 discusses philosophical implications for mathematics and formal systems
+Answer strictly based on the book's actual content below. You are given the full table of contents plus the sections most relevant to the user's question. Do not invent sections or claims that are not present. If the answer is not in the provided sections, say so and point to the relevant part of the outline.
 
-Use LaTeX notation: $...$ for inline math, $$...$$ for display math. Reference specific sections (§1, §2, etc.) and definitions when relevant. Keep responses concise and mathematically precise.`;
+${relevant}
+
+When answering, reference the actual part/section titles from the outline above. Use LaTeX notation: $...$ for inline math, $$...$$ for display math. Be clear and mathematically precise.`;
 }
 
 export async function generateAIResponse(model: AIModel, prompt: string, isInstruction: boolean = false, chatHistory: ChatMessage[] = []): Promise<string> {
-  const paperContext = getPaperContext();
+  const paperContext = getPaperContext(prompt);
   
   // Build conversation context from history - keep it concise
   let conversationContext = "";

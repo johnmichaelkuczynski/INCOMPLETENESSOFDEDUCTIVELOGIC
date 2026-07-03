@@ -106,6 +106,12 @@ Preferred communication style: Simple, everyday language.
 
 ## Changelog
 
+- July 02, 2026: Loaded the full book content
+  - Replaced placeholder paper (7 short sections) with the complete manuscript extracted from the source .docx (9 parts, 553 headings, ~2,300 content blocks)
+  - Content now lives in `shared/paper-content.ts` as ordered blocks (headings/paragraphs/lists) with unique ids, used by both frontend and backend
+  - Document view renders dynamically from this data
+  - Added a detailed, hyperlinked, nested Table of Contents sidebar with scroll-to-section and active-section highlighting
+  - AI context now uses lightweight keyword retrieval: always sends the full outline plus the sections most relevant to the question (instead of stuffing the whole book into every request)
 - July 01, 2025: Initial setup
 - July 01, 2025: Fixed chat interface layout and functionality
   - Made document area much wider (max-w-5xl) for better readability
