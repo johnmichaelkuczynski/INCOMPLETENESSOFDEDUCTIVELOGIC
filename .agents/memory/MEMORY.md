@@ -1,0 +1,1 @@
+- [Production vs dev serving detection](deployment-prod-detection.md) — server picks static-serve vs Vite by built-file existence, not NODE_ENV (env var didn't reach autoscale process).
